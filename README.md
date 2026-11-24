@@ -216,7 +216,7 @@ Faster hand movements need larger pairing distances at the coarse scales. A slow
 
 ## Tested environment
 
-| | |
+| Component | Specification |
 |---|---|
 | Host | MacBook Pro, Apple M1, 8 GB RAM |
 | Virtual machine | UTM 5.0.8 (QEMU 10.0 ARM virtual machine), 4 CPU cores, 4 GB RAM, 29.5 GB disk |
