@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RealSense ICP Pose Tracking - Demo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0f1115;
+      color: #e6e6e6;
+      line-height: 1.5;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 48px; }
+    h1 { margin: 0 0 4px; font-size: 1.6rem; }
+    .sub { margin: 0 0 24px; color: #9aa0a6; }
+    video { width: 100%; border-radius: 8px; background: #000; display: block; }
+    p { max-width: 75ch; }
+    a { color: #7cb7ff; }
+    footer { margin-top: 32px; color: #9aa0a6; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>RealSense D455 Pose Tracking with ICP</h1>
+    <p class="sub">Real-time camera motion from depth data only, with ROS 2 and Open3D</p>
+
+    <video src="demo.mp4" poster="demo_poster.jpg" controls muted playsinline preload="metadata"></video>
+
+    <p>
+      Left: the D455 moved by hand in front of the desk. Right: the same run inside the Ubuntu VM, synced to the phone footage.
+      <code>pose_node</code> waits for Enter, then aligns every new point cloud to the previous one with multi-scale point-to-plane ICP
+      and draws the camera path live. When tracking is paused at the end, the terminal shows the per-frame output: translation, Euler angles, fitness, RMSE and processing time.
+    </p>
+
+    <p>
+      Code, setup and configuration: <a href="https://github.com/zenna7/realsense-icp-pose-tracking">github.com/zenna7/realsense-icp-pose-tracking</a>
+    </p>
+
+    <footer>MIT License</footer>
+  </main>
+</body>
+</html>

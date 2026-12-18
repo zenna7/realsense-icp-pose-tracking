@@ -1,10 +1,10 @@
-# Realsense Depth Camera Pose Tracking with ICP
+# RealSense Depth Camera Pose Tracking with ICP
 
 Track the motion of an Intel RealSense D455 in real time, using only its depth data. One ROS 2 node streams the 3D points from the camera, a second one aligns consecutive frames with ICP and reports how the camera moved (translation and rotation), while a live plot draws the path.
 
 ## Contents
 
-- [Realsense Depth Camera Pose Tracking with ICP](#realsense-depth-camera-pose-tracking-with-icp)
+- [RealSense Depth Camera Pose Tracking with ICP](#realsense-depth-camera-pose-tracking-with-icp)
   - [Contents](#contents)
   - [Demo](#demo)
   - [The camera](#the-camera)
@@ -19,9 +19,13 @@ Track the motion of an Intel RealSense D455 in real time, using only its depth d
 
 ## Demo
 
-<!-- TODO: add the thumbnails to docs/ and the video links -->
+<p align="center">
+  <a href="https://zenna7.github.io/realsense-icp-pose-tracking/">
+    <img src="docs/demo.gif" alt="Moving the D455 by hand while pose_node draws the camera path live" width="860">
+  </a>
+</p>
 
-Work in progress...
+Left: the camera moved by hand. Right: the same run in the Ubuntu VM, synced to the phone footage. The GIF plays at 2x speed. Click it to watch the full video in real time on the [demo page](https://zenna7.github.io/realsense-icp-pose-tracking/), or download [`docs/demo.mp4`](docs/demo.mp4).
 
 ## The camera
 
@@ -45,7 +49,7 @@ The project uses an Intel RealSense D455, an active infrared stereo camera.
 | Interface | USB 3.1 Gen 1, Type-C |
 | Size | 124 x 29 x 26 mm |
 
-Figures are from the [Intel product page](https://www.realsenseai.com/products/real-sense-depth-camera-d455f/) and retailer datasheets.
+Figures are from the [RealSense product page](https://www.realsenseai.com/products/real-sense-depth-camera-d455f/) and retailer datasheets.
 
 ## How it works
 
@@ -125,7 +129,7 @@ The `--system-site-packages` flag keeps `rclpy` visible inside the environment. 
 
 ```bash
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
-git clone https://github.com/zenna7/from-3D-points-to-ROS2.git
+git clone https://github.com/zenna7/realsense-icp-pose-tracking.git
 cd ~/ros2_ws
 colcon build --symlink-install --packages-select icp_pose
 ```
@@ -185,7 +189,7 @@ Place the camera where you want to start, then press Enter in the `pose_node` te
 | Plot window | `0` | 3D view |
 | Plot window | `1` | Top view |
 
-When you resume after a pause, the next frame becomes the new reference. Movement during the pause is not tracked. Click on the plot window first, so it has focus for the keys. Possibility of adding views via the `VIEWS` dictionary in `pose_node.py`.
+When you resume after a pause, the next frame becomes the new reference. Movement during the pause is not tracked. Click on the plot window first, so it has focus for the keys. To add a view, add a line to the `VIEWS` dictionary in `pose_node.py`.
 
 ## Configuration
 
@@ -245,6 +249,7 @@ Faster hand movements need larger pairing distances at the coarse scales. A slow
 icp_pose/        the two nodes: camera_node.py and pose_node.py
 resource/        ament marker file, needed by ROS 2
 offline/         the original offline reconstruction script 
+docs/            images, demo video and the GitHub Pages demo page
 package.xml      ROS 2 package description
 setup.py         Python package and entry points
 setup.cfg        install paths

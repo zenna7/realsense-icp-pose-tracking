@@ -3,7 +3,7 @@
   <name>icp_pose</name>
   <version>0.1.0</version>
   <description>RealSense point clouds and ICP camera pose estimation</description>
-  <maintainer email="you@example.com">Marco</maintainer>
+  <maintainer email="128093697+zenna7@users.noreply.github.com">Marco</maintainer>
   <license>MIT</license>
 
   <exec_depend>rclpy</exec_depend>
